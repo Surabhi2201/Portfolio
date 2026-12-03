@@ -16,6 +16,7 @@ import {
   Citi,
   homeDark,
   homePatient,
+  profile,
 } from "../assets/assets";
 
 export const navLinks = [
@@ -32,6 +33,9 @@ export const profileMeta = {
   role: "Full Stack & Data Engineer",
   email: "surabhisci2201@gmail.com",
   github: "https://github.com/Surabhi2201",
+  linkedin: "https://www.linkedin.com/in/surabhi-waghmare-a4444a29b",
+  leetcode: "https://leetcode.com/u/Surabhi-2219/",
+  profileImage: profile,
 };
 
 const services = [
@@ -136,6 +140,7 @@ const experiences = [
     date: "June 2026 - July 2026",
     commitHash: "c7a9f2d",
     branch: "feat/hive-data-quality",
+    certificateUrl: "/citi-certificate.pdf",
     stack: ["Scala", "Apache Hive", "AutoSys", "Data Validation"],
     codePreview: [
       "val report = hiveTable",

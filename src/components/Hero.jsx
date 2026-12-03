@@ -162,7 +162,23 @@ const Hero = () => {
               rel="noreferrer"
               className="font-mono text-xs text-secondary hover:text-mint underline underline-offset-4 transition-colors"
             >
-              github.com/Surabhi2201 ↗
+              GitHub ↗
+            </a>
+            <a
+              href={profileMeta.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="font-mono text-xs text-secondary hover:text-cyanHud underline underline-offset-4 transition-colors"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href={profileMeta.leetcode}
+              target="_blank"
+              rel="noreferrer"
+              className="font-mono text-xs text-secondary hover:text-amberSyntax underline underline-offset-4 transition-colors"
+            >
+              LeetCode ↗
             </a>
           </motion.div>
         </div>

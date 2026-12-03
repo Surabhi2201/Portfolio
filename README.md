@@ -62,8 +62,10 @@ npm run preview  # Preview the production build locally
 
 ---
 
-## Contact
+## Contact & Profiles
 
 - **Email:** [surabhisci2201@gmail.com](mailto:surabhisci2201@gmail.com)
+- **LinkedIn:** [Surabhi Waghmare](https://www.linkedin.com/in/surabhi-waghmare-a4444a29b)
 - **GitHub:** [https://github.com/Surabhi2201](https://github.com/Surabhi2201)
+- **LeetCode:** [Surabhi-2219](https://leetcode.com/u/Surabhi-2219/)
 - **Live Portfolio:** [https://portfolio-5x6h.vercel.app/](https://portfolio-5x6h.vercel.app/)

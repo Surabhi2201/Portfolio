@@ -121,6 +121,22 @@ const Contact = () => {
               >
                 GitHub ↗
               </a>
+              <a
+                href={profileMeta.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono text-xs px-2.5 py-1.5 rounded-lg border border-emerald-400/30 bg-emerald-400/10 text-mint hover:bg-emerald-400/20 transition-colors"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href={profileMeta.leetcode}
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono text-xs px-2.5 py-1.5 rounded-lg border border-amber-400/30 bg-amber-400/10 text-amberSyntax hover:bg-amber-400/20 transition-colors"
+              >
+                LeetCode ↗
+              </a>
             </div>
           </div>
 

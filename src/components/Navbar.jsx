@@ -56,6 +56,22 @@ const Navbar = () => {
       },
     },
     {
+      label: "open linkedin/surabhi-waghmare",
+      hint: "External link",
+      action: () => {
+        window.open(profileMeta.linkedin, "_blank", "noopener,noreferrer");
+        setCmdOpen(false);
+      },
+    },
+    {
+      label: "open leetcode.com/u/Surabhi-2219",
+      hint: "External link",
+      action: () => {
+        window.open(profileMeta.leetcode, "_blank", "noopener,noreferrer");
+        setCmdOpen(false);
+      },
+    },
+    {
       label: copied ? "copied email!" : `copy ${profileMeta.email}`,
       hint: "Clipboard",
       action: copyEmail,

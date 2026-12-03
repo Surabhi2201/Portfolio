@@ -36,7 +36,7 @@ function App() {
               ~/surabhi.dev <span className="text-mint">{"//"}</span> Built with React,
               Three.js &amp; Tailwind
             </span>
-            <div className="flex items-center gap-5">
+            <div className="flex flex-wrap items-center gap-5">
               <a
                 href={profileMeta.github}
                 target="_blank"
@@ -44,6 +44,22 @@ function App() {
                 className="hover:text-mint transition-colors"
               >
                 GitHub ↗
+              </a>
+              <a
+                href={profileMeta.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-cyanHud transition-colors"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href={profileMeta.leetcode}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-amberSyntax transition-colors"
+              >
+                LeetCode ↗
               </a>
               <a
                 href={`mailto:${profileMeta.email}`}

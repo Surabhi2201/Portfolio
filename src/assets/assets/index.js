@@ -32,6 +32,7 @@ import jobit from "./jobit.png";
 import tripguide from "./tripguide.png";
 import homeDark from "./home-dark.png";
 import homePatient from "./home-patient.png";
+import profile from "./profile.jpeg";
 
 export {
   logo,
@@ -64,6 +65,7 @@ export {
   tripguide,
   homeDark,
   homePatient,
+  profile,
   postman,
   Citi
 };
