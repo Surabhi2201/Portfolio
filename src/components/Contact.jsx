@@ -1,93 +1,227 @@
-import React, {useState, useRef} from 'react';
-import {motion} from 'framer-motion'
-import emailjs from '@emailjs/browser'
-import { style } from '../style'; 
-import { EarthCanvas } from './canvas';
-import { staggerContainer } from '../utils/motion';
-import { slideIn } from '../utils/motion';
-import { meshBounds } from '@react-three/drei';
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import emailjs from "@emailjs/browser";
+import { style } from "../style";
+import { profileMeta } from "../constants";
+import { EarthCanvas } from "./canvas";
+import { slideIn, staggerContainer } from "../utils/motion";
 
 const Contact = () => {
- 
   const formRef = useRef();
-  const [loading, setLoading]= useState(false);
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null);
+  const [copied, setCopied] = useState(false);
 
   const [form, setForm] = useState({
-    name:'',
-    email:'',
-    message:''
-  })
-//
-//
-//(Public Key)
-  const handleChange = (e)=>{
-     const {name, value}= e.target;
-     setForm({...form, [name]:value});
-  }
-  const handleSubmit=(e)=>{
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText(profileMeta.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleSubmit = (e) => {
     e.preventDefault();
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setStatus({
+        type: "error",
+        text: "400 Bad Request // Please fill in name, email, and message.",
+      });
+      return;
+    }
+
     setLoading(true);
-    emailjs.send('service_qyol3p6','template_pdiq6t5',{
-      from_name:form.name,
-      to_name:'Surabhi',
-      form_email:form.email,
-      to_email:'surabhisci2201@gmail.com',
-      message:form.message
-    },'Ufs0XxIJwQ7wWKdCY').then(()=>{
-      setLoading(false);
-      alert('Thank you, I will get back to as early as possible')
-      setForm({
-         name:'',
-         email:'',
-         message:''
-      })
-    },(error)=>{
-      setLoading(false);
-      console.log(error);
-      alert('Something went wrong');
-    })
-  }
+    setStatus(null);
+
+    emailjs
+      .send(
+        "service_qyol3p6",
+        "template_pdiq6t5",
+        {
+          from_name: form.name,
+          to_name: "Surabhi",
+          form_email: form.email,
+          to_email: profileMeta.email,
+          message: form.message,
+        },
+        "Ufs0XxIJwQ7wWKdCY"
+      )
+      .then(
+        () => {
+          setLoading(false);
+          setStatus({
+            type: "success",
+            text: "200 OK // Transmission received! I will get back to you soon.",
+          });
+          setForm({ name: "", email: "", message: "" });
+        },
+        () => {
+          setLoading(false);
+          setStatus({
+            type: "error",
+            text: "500 Error // Could not send right now. Try emailing directly.",
+          });
+        }
+      );
+  };
+
   return (
-    <>
     <motion.section
- variants={staggerContainer()}
- initial="hidden"
- whileInView="show"
- viewport={{ once: true, amount: 0.3 }}
- className={`${style.padding} max-w-7xl mx-auto z-0 relative`}
->
- <div className='xl:mt-12 xl:flex-row flex flex-col-reverse gap-10 overflow-hidden'>
-   <motion.div  variants={slideIn('left','tween',0.2,1)} className='flex-[1] bg-black-100 p-8 rounded-3xl'>
-  <p className={style.sectionSubText}>Get In Touch</p>
-  <h3 className={style.sectionHeadText}>Contact</h3> 
-  <form ref={formRef} onSubmit={handleSubmit} className='mt-12 flex flex-col gap-8'>
-     <label className='flex flex-col'>
-        <span className='text-white font-medium mb-4'>Your Name</span>
-        <input type="text" name="name" value={form.name} onChange={handleChange} placeholder="What's your name" className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none '/>
-     </label>
-     <label className='flex flex-col'>
-        <span className='text-white font-medium mb-4'>Your Email</span>
-        <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="What's your mail" className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none '/>
-     </label>
-     <label className='flex flex-col'>
-        <span className='text-white font-medium mb-4'>Your Message</span>
-        <textarea rows="7" name="message" value={form.message} onChange={handleChange} placeholder="What you wanna say?" className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none '/>
-     </label>
+      variants={staggerContainer()}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.15 }}
+      className={`${style.padding} max-w-7xl mx-auto z-0 relative`}
+    >
+      <span className="hash-span" id="contact">
+        &nbsp;
+      </span>
 
-     <button type='submit' className='bg-tertiary py-3 px-8 outline-none w-fit text-white font-bold shadow-md shadow-primary rounded-xl'>
-          {loading? 'Sending....':'Send'}
+      <div className="xl:mt-4 flex flex-col-reverse xl:flex-row gap-8 overflow-hidden">
+        {/* Left: Terminal Contact Form */}
+        <motion.div
+          variants={slideIn("left", "tween", 0.15, 0.7)}
+          className="flex-[1] hud-panel rounded-3xl p-6 sm:p-8"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-emerald-500/20">
+            <div>
+              <p className={style.sectionSubText}>05 // POST /api/contact</p>
+              <h3 className={style.sectionHeadText}>
+                Let&apos;s <span className="text-mint">Connect</span>
+              </h3>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={`mailto:${profileMeta.email}`}
+                className="font-mono text-xs px-3 py-1.5 rounded-lg border border-emerald-400/30 bg-emerald-400/10 text-mint hover:bg-emerald-400/20 transition-colors"
+              >
+                {profileMeta.email}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="font-mono text-xs px-2.5 py-1.5 rounded-lg border border-emerald-500/25 bg-black/50 text-secondary hover:text-white-100 transition-colors"
+              >
+                {copied ? "✓ copied" : "copy"}
+              </button>
+              <a
+                href={profileMeta.github}
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono text-xs px-2.5 py-1.5 rounded-lg border border-cyan-400/30 bg-cyan-400/10 text-cyanHud hover:bg-cyan-400/20 transition-colors"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </div>
 
-     </button>
-  </form>
+          <p className="mt-4 text-secondary text-[15px] leading-relaxed max-w-xl">
+            Have an internship/software engineering opportunity, project idea,
+            or collaboration in mind? Dispatch a message below.
+          </p>
 
-   </motion.div>
-   <motion.div variants={slideIn('right','tween',0.2,1)} className='xl:flex-1 xl:h-auto md:h-[500px] h-[350px]'>
-      <EarthCanvas/>
-   </motion.div>
- </div>
-</motion.section>
-</>
-  )
-}
+          <form
+            ref={formRef}
+            onSubmit={handleSubmit}
+            className="mt-7 flex flex-col gap-5"
+          >
+            <label className="flex flex-col gap-2">
+              <span className="font-mono text-xs text-mint">
+                const senderName =
+              </span>
+              <input
+                type="text"
+                name="name"
+                value={form.name}
+                onChange={handleChange}
+                placeholder="Your name"
+                className="bg-black/55 py-3.5 px-4 placeholder:text-secondary/70 text-white-100 font-mono text-sm rounded-xl outline-none border border-emerald-500/20 focus:border-mint transition-colors"
+              />
+            </label>
 
-export default Contact
+            <label className="flex flex-col gap-2">
+              <span className="font-mono text-xs text-mint">
+                const senderEmail =
+              </span>
+              <input
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                placeholder="you@domain.com"
+                className="bg-black/55 py-3.5 px-4 placeholder:text-secondary/70 text-white-100 font-mono text-sm rounded-xl outline-none border border-emerald-500/20 focus:border-mint transition-colors"
+              />
+            </label>
+
+            <label className="flex flex-col gap-2">
+              <span className="font-mono text-xs text-mint">
+                const payload =
+              </span>
+              <textarea
+                rows="5"
+                name="message"
+                value={form.message}
+                onChange={handleChange}
+                placeholder="Write your message here..."
+                className="bg-black/55 py-3.5 px-4 placeholder:text-secondary/70 text-white-100 font-mono text-sm rounded-xl outline-none border border-emerald-500/20 focus:border-mint transition-colors resize-none"
+              />
+            </label>
+
+            {status && (
+              <div
+                className={`font-mono text-xs px-4 py-3 rounded-xl border ${
+                  status.type === "success"
+                    ? "bg-emerald-400/10 border-mint/40 text-mint"
+                    : "bg-rose-500/10 border-rose-400/40 text-rose-300"
+                }`}
+              >
+                {status.text}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="bg-mint py-3 px-7 w-fit text-primary font-mono text-sm font-bold rounded-xl hover:bg-emerald-300 transition-all disabled:opacity-60 disabled:cursor-not-allowed shadow-card"
+            >
+              {loading ? "transmitting..." : "send_message() →"}
+            </button>
+          </form>
+        </motion.div>
+
+        {/* Right: 3D Earth Telemetry Radar */}
+        <motion.div
+          variants={slideIn("right", "tween", 0.15, 0.7)}
+          className="xl:flex-1 h-[360px] md:h-[460px] xl:h-auto min-h-[420px] hud-panel rounded-3xl relative overflow-hidden"
+        >
+          <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none font-mono text-[11px]">
+            <span className="px-2.5 py-1 rounded-md bg-black/60 border border-emerald-500/25 text-mint">
+              SAT_UPLINK // EARTH_3D
+            </span>
+            <span className="px-2.5 py-1 rounded-md bg-black/60 border border-emerald-500/20 text-cyanHud">
+              10.76° N, 78.81° E
+            </span>
+          </div>
+
+          <EarthCanvas />
+
+          <div className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none font-mono text-[11px] text-secondary">
+            <span>NIT TRICHY // IN</span>
+            <span className="text-mint">drag to rotate ↻</span>
+          </div>
+        </motion.div>
+      </div>
+    </motion.section>
+  );
+};
+
+export default Contact;

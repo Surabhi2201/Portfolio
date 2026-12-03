@@ -7,6 +7,7 @@ import github from "./github.png";
 import menu from "./menu.svg";
 import close from "./close.svg";
 import postman from "./postman.jpg"
+import Citi from "./Citi.svg"
 import css from "./tech/css.png";
 import docker from "./tech/docker.png";
 import figma from "./tech/figma.png";
@@ -29,6 +30,8 @@ import tesla from "./company/tesla.png";
 import carrent from "./carrent.png";
 import jobit from "./jobit.png";
 import tripguide from "./tripguide.png";
+import homeDark from "./home-dark.png";
+import homePatient from "./home-patient.png";
 
 export {
   logo,
@@ -59,5 +62,8 @@ export {
   carrent,
   jobit,
   tripguide,
-  postman
+  homeDark,
+  homePatient,
+  postman,
+  Citi
 };

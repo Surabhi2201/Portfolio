@@ -1,254 +1,219 @@
 import {
-  web,backend,mobile,
-    javascript,
-    typescript,
-    html,
-    css,
-    reactjs,
-    redux,
-    tailwind,
-    nodejs,
-    mongodb,
-    git,
-    figma,
-    docker,
-    meta,
-    starbucks,
-    tesla,
-    shopify,
-    carrent,
-    jobit,
-    tripguide,
-    threejs,
-    postman
-  } from "../assets/assets";
- 
-  export const navLinks = [
-    {
-      id: "about",
-      title: "About",
+  web,
+  backend,
+  mobile,
+  javascript,
+  typescript,
+  html,
+  css,
+  reactjs,
+  tailwind,
+  nodejs,
+  mongodb,
+  git,
+  threejs,
+  postman,
+  Citi,
+  homeDark,
+  homePatient,
+} from "../assets/assets";
+
+export const navLinks = [
+  { id: "about", index: "01", title: "About" },
+  { id: "experience", index: "02", title: "Experience" },
+  { id: "stack", index: "03", title: "Stack" },
+  { id: "work", index: "04", title: "Projects" },
+  { id: "contact", index: "05", title: "Contact" },
+];
+
+export const profileMeta = {
+  name: "Surabhi",
+  campus: "ECE @ NIT Trichy",
+  role: "Full Stack & Data Engineer",
+  email: "surabhisci2201@gmail.com",
+  github: "https://github.com/Surabhi2201",
+};
+
+const services = [
+  {
+    title: "Full Stack Web Apps",
+    file: "frontend.tsx",
+    icon: web,
+    summary:
+      "Responsive React & TypeScript interfaces backed by modular REST APIs and clean state flows.",
+  },
+  {
+    title: "Backend & Auth Systems",
+    file: "server.api.ts",
+    icon: backend,
+    summary:
+      "Role-based access control, JWT authentication, pagination, and MongoDB schema design.",
+  },
+  {
+    title: "Data Pipelines & 3D UI",
+    file: "pipeline.scala",
+    icon: mobile,
+    summary:
+      "Scala & Apache Hive validation utilities paired with interactive Three.js experiences.",
+  },
+];
+
+const technologies = [
+  {
+    name: "React JS",
+    icon: reactjs,
+    category: "Frontend",
+    snippet: "const [state, setState] = useState(init);",
+  },
+  {
+    name: "TypeScript",
+    icon: typescript,
+    category: "Frontend",
+    snippet: "interface Project { id: string; stack: string[]; }",
+  },
+  {
+    name: "JavaScript",
+    icon: javascript,
+    category: "Frontend",
+    snippet: "const res = await fetch('/api/v1/data');",
+  },
+  {
+    name: "Tailwind CSS",
+    icon: tailwind,
+    category: "Frontend",
+    snippet: 'className="grid gap-6 border border-emerald-400/20"',
+  },
+  {
+    name: "Three JS",
+    icon: threejs,
+    category: "Frontend",
+    snippet: "useFrame((_, dt) => (mesh.current.rotation.y += dt));",
+  },
+  {
+    name: "HTML 5",
+    icon: html,
+    category: "Frontend",
+    snippet: "<main aria-label='Portfolio HUD'>...</main>",
+  },
+  {
+    name: "CSS 3",
+    icon: css,
+    category: "Frontend",
+    snippet: "backdrop-filter: blur(12px);",
+  },
+  {
+    name: "Node JS",
+    icon: nodejs,
+    category: "Backend",
+    snippet: "app.use('/api/jobs', verifyJWT, jobsRouter);",
+  },
+  {
+    name: "MongoDB",
+    icon: mongodb,
+    category: "Backend",
+    snippet: "db.appointments.find({ status: 'confirmed' });",
+  },
+  {
+    name: "Git",
+    icon: git,
+    category: "Data & Tools",
+    snippet: "git commit -m 'feat: partition validator'",
+  },
+  {
+    name: "Postman",
+    icon: postman,
+    category: "Data & Tools",
+    snippet: "pm.test('Status 200', () => pm.response.to.be.ok);",
+  },
+];
+
+const experiences = [
+  {
+    title: "Summer Analyst",
+    company_name: "Citi India",
+    icon: Citi,
+    iconBg: "#ffffff",
+    date: "June 2026 - July 2026",
+    commitHash: "c7a9f2d",
+    branch: "feat/hive-data-quality",
+    stack: ["Scala", "Apache Hive", "AutoSys", "Data Validation"],
+    codePreview: [
+      "val report = hiveTable",
+      "  .detectDuplicates(primaryKeys)",
+      "  .flagMissingPartitions(expectedDates)",
+      "AutoSys.dispatch(report.summary)",
+    ],
+    points: [
+      "Developed Scala-based utilities for data quality and validation across Apache Hive tables.",
+      "Built a report generation utility to identify missing records, duplicate records and table-level data issues.",
+      "Developed a partition correction utility to identify and rectify partition-level inconsistencies in Hive tables.",
+      "Designed utilities with automation in mind for integration with AutoSys and reporting workflows.",
+    ],
+  },
+];
+
+const projects = [
+  {
+    name: "Doctor Appointment App",
+    slug: "doctor-appointment-app",
+    endpoint: "POST /api/appointments/book",
+    previewType: "clinic",
+    image: homePatient,
+    description:
+      "A full-stack doctor appointment platform with role-based access for patients, doctors and administrators. Includes authentication, appointment booking and status management.",
+    tags: [
+      { name: "react", color: "blue-text-gradient" },
+      { name: "node.js", color: "green-text-gradient" },
+      { name: "mongodb", color: "green-text-gradient" },
+      { name: "jwt", color: "pink-text-gradient" },
+    ],
+    highlights: ["3-Role RBAC", "Slot Scheduling", "JWT Auth"],
+    source_code_link: "https://github.com/Surabhi2201/DoctorsAppointment",
+    live_link: "https://medicare-frontend-phi.vercel.app",
+    secondary_link: {
+      label: "admin ↗",
+      url: "https://mediacre-dashboard.vercel.app",
     },
-    {
-      id: "work",
-      title: "Work",
+  },
+  {
+    name: "Job Portal",
+    slug: "job-portal-platform",
+    endpoint: "GET /api/jobs?role=swe&page=1",
+    previewType: "jobs",
+    image: homeDark,
+    description:
+      "A full-stack job portal with authentication and role-based access. Supports job posting, searching, filtering, applications and pagination.",
+    tags: [
+      { name: "react", color: "blue-text-gradient" },
+      { name: "node.js", color: "green-text-gradient" },
+      { name: "mongodb", color: "green-text-gradient" },
+      { name: "jwt", color: "pink-text-gradient" },
+    ],
+    highlights: ["Search & Filters", "Pagination", "Recruiter Flow"],
+    source_code_link: "https://github.com/Surabhi2201/JobPortal",
+    live_link: "https://job-portal-lac-theta.vercel.app",
+    secondary_link: {
+      label: "api ↗",
+      url: "https://jobportal-g7kc.onrender.com/api/v1/health",
     },
-    {
-      id: "contact",
-      title: "Contact",
-    },
-  ];
-  
-  const services = [
-    {
-      title: "Web Developer",
-      icon: web,
-    },
-    {
-      title: "React Developer",
-      icon: mobile,
-    },
-    {
-      title: "Backend Developer",
-      icon: backend,
-    },
-   
-  ];
-  
-  const technologies = [
-    {
-      name: "HTML 5",
-      icon: html,
-    },
-    {
-      name: "CSS 3",
-      icon: css,
-    },
-    {
-      name: "JavaScript",
-      icon: javascript,
-    },
-    {
-      name: "TypeScript",
-      icon: typescript,
-    },
-    {
-      name: "React JS",
-      icon: reactjs,
-    },
-    
-    {
-      name: "Tailwind CSS",
-      icon: tailwind,
-    },
-    {
-      name: "Node JS",
-      icon: nodejs,
-    },
-    {
-      name: "MongoDB",
-      icon: mongodb,
-    },
-    {
-      name: "Three JS",
-      icon: threejs,
-    },
-    {
-      name: "git",
-      icon: git,
-    },
-    
-    {
-      name: "postman",
-      icon: postman,
-    },
-  ];
-  
-  const experiences = [
-    {
-      title: "React.js Developer",
-      company_name: "Starbucks",
-      icon: starbucks,
-      iconBg: "#383E56",
-      date: "March 2020 - April 2021",
-      points: [
-        "Developing and maintaining web applications using React.js and other related technologies.",
-        "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-        "Implementing responsive design and ensuring cross-browser compatibility.",
-        "Participating in code reviews and providing constructive feedback to other developers.",
-      ],
-    },
-    {
-      title: "React Native Developer",
-      company_name: "Tesla",
-      icon: tesla,
-      iconBg: "#E6DEDD",
-      date: "Jan 2021 - Feb 2022",
-      points: [
-        "Developing and maintaining web applications using React.js and other related technologies.",
-        "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-        "Implementing responsive design and ensuring cross-browser compatibility.",
-        "Participating in code reviews and providing constructive feedback to other developers.",
-      ],
-    },
-    {
-      title: "Web Developer",
-      company_name: "Shopify",
-      icon: shopify,
-      iconBg: "#383E56",
-      date: "Jan 2022 - Jan 2023",
-      points: [
-        "Developing and maintaining web applications using React.js and other related technologies.",
-        "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-        "Implementing responsive design and ensuring cross-browser compatibility.",
-        "Participating in code reviews and providing constructive feedback to other developers.",
-      ],
-    },
-    {
-      title: "Full stack Developer",
-      company_name: "Meta",
-      icon: meta,
-      iconBg: "#E6DEDD",
-      date: "Jan 2023 - Present",
-      points: [
-        "Developing and maintaining web applications using React.js and other related technologies.",
-        "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-        "Implementing responsive design and ensuring cross-browser compatibility.",
-        "Participating in code reviews and providing constructive feedback to other developers.",
-      ],
-    },
-  ];
-  
-  const testimonials = [
-    {
-      testimonial:
-        "I thought it was impossible to make a website as beautiful as our product, but Rick proved me wrong.",
-      name: "Sara Lee",
-      designation: "CFO",
-      company: "Acme Co",
-      image: "https://randomuser.me/api/portraits/women/4.jpg",
-    },
-    {
-      testimonial:
-        "I've never met a web developer who truly cares about their clients' success like Rick does.",
-      name: "Chris Brown",
-      designation: "COO",
-      company: "DEF Corp",
-      image: "https://randomuser.me/api/portraits/men/5.jpg",
-    },
-    {
-      testimonial:
-        "After Rick optimized our website, our traffic increased by 50%. We can't thank them enough!",
-      name: "Lisa Wang",
-      designation: "CTO",
-      company: "456 Enterprises",
-      image: "https://randomuser.me/api/portraits/women/6.jpg",
-    },
-  ];
-  
-  const projects = [
-    {
-      name: "Car Rent",
-      description:
-        "Web-based platform that allows users to search, book, and manage car rentals from various providers, providing a convenient and efficient solution for transportation needs.",
-      tags: [
-        {
-          name: "react",
-          color: "blue-text-gradient",
-        },
-        {
-          name: "mongodb",
-          color: "green-text-gradient",
-        },
-        {
-          name: "tailwind",
-          color: "pink-text-gradient",
-        },
-      ],
-      image: carrent,
-      source_code_link: "https://github.com/",
-    },
-    {
-      name: "Job IT",
-      description:
-        "Web application that enables users to search for job openings, view estimated salary ranges for positions, and locate available jobs based on their current location.",
-      tags: [
-        {
-          name: "react",
-          color: "blue-text-gradient",
-        },
-        {
-          name: "restapi",
-          color: "green-text-gradient",
-        },
-        {
-          name: "scss",
-          color: "pink-text-gradient",
-        },
-      ],
-      image: jobit,
-      source_code_link: "https://github.com/",
-    },
-    {
-      name: "Trip Guide",
-      description:
-        "A comprehensive travel booking platform that allows users to book flights, hotels, and rental cars, and offers curated recommendations for popular destinations.",
-      tags: [
-        {
-          name: "nextjs",
-          color: "blue-text-gradient",
-        },
-        {
-          name: "supabase",
-          color: "green-text-gradient",
-        },
-        {
-          name: "css",
-          color: "pink-text-gradient",
-        },
-      ],
-      image: tripguide,
-      source_code_link: "https://github.com/",
-    },
-  ];
-  
-  export { services, technologies, experiences, testimonials, projects };
+  },
+  {
+    name: "SOLOS",
+    slug: "solos-market-intel",
+    endpoint: "axios.get('/analytics/competitors')",
+    previewType: "analytics",
+    image: null,
+    description:
+      "A React-based data-driven application for competitor analysis, providing insights into stock performance, product launches and market trends through backend APIs.",
+    tags: [
+      { name: "react", color: "blue-text-gradient" },
+      { name: "axios", color: "green-text-gradient" },
+      { name: "javascript", color: "orange-text-gradient" },
+    ],
+    highlights: ["Stock Signals", "Launch Tracker", "API Driven"],
+    source_code_link: "https://github.com/Surabhi2201/Solos",
+    live_link: "",
+  },
+];
+
+export { services, technologies, experiences, projects };

@@ -1,42 +1,62 @@
-import {BrowserRouter, Routes} from "react-router-dom"
-import { About, Contact ,Experience, Hero,Navbar, Tech, Works, StarsCanvas} from "./components"
-import { motion } from 'framer-motion';
-import { style } from './style';
-import { staggerContainer } from './utils/motion';
-import { SectionWrapper } from "./hoc"
-function App() {
-  
+import { BrowserRouter } from "react-router-dom";
+import {
+  About,
+  Contact,
+  Experience,
+  Hero,
+  Navbar,
+  Tech,
+  Works,
+  StarsCanvas,
+} from "./components";
+import { profileMeta } from "./constants";
 
+function App() {
   return (
-<BrowserRouter>
- 
- <div className="relative z-0 bg-primary">
-   <div className="bg-hero-pattern bg-cover bg-no-repeat">
-      <Navbar/>
-      <Hero/>
-   </div>
-   <div>
-   <motion.section
-        variants={staggerContainer()}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.3 }}
-        className={`${style.padding} max-w-7xl mx-auto z-0 relative`}
-      >
-      
-        <About/>
-      </motion.section>
-     <Experience/>
-     <Tech/>
-     <Works/>
-   </div>
-   <div className="relative z-0">
-    <Contact/>
-    <StarsCanvas/>
-   </div>
- </div>
-</BrowserRouter>
-  )
+    <BrowserRouter>
+      <div className="relative z-0 bg-primary hud-grid-bg min-h-screen">
+        <div className="hud-radial-glow">
+          <Navbar />
+          <Hero />
+        </div>
+
+        <About />
+        <Experience />
+        <Tech />
+        <Works />
+
+        <div className="relative z-0">
+          <Contact />
+          <StarsCanvas />
+        </div>
+
+        <footer className="border-t border-emerald-500/15 bg-black/50 py-6 px-5">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-secondary">
+            <span>
+              ~/surabhi.dev <span className="text-mint">{"//"}</span> Built with React,
+              Three.js &amp; Tailwind
+            </span>
+            <div className="flex items-center gap-5">
+              <a
+                href={profileMeta.github}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-mint transition-colors"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href={`mailto:${profileMeta.email}`}
+                className="hover:text-mint transition-colors"
+              >
+                {profileMeta.email}
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
