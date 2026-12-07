@@ -49,11 +49,15 @@ const Contact = () => {
         {
           from_name: form.name,
           to_name: "Surabhi",
+          from_email: form.email,
           form_email: form.email,
+          reply_to: form.email,
           to_email: profileMeta.email,
           message: form.message,
         },
-        "Ufs0XxIJwQ7wWKdCY"
+        {
+          publicKey: "Ufs0XxIJwQ7wWKdCY",
+        }
       )
       .then(
         () => {
@@ -64,11 +68,14 @@ const Contact = () => {
           });
           setForm({ name: "", email: "", message: "" });
         },
-        () => {
+        (error) => {
           setLoading(false);
+          console.error("EmailJS send failed:", error);
+          const detail = error?.text || error?.message || "Service rejected request";
           setStatus({
             type: "error",
-            text: "500 Error // Could not send right now. Try emailing directly.",
+            text: `Delivery failed (${detail}). Use Gmail or email directly below.`,
+            showFallback: true,
           });
         }
       );
@@ -194,13 +201,39 @@ const Contact = () => {
 
             {status && (
               <div
-                className={`font-mono text-xs px-4 py-3 rounded-xl border ${
+                className={`font-mono text-xs px-4 py-3 rounded-xl border space-y-2 ${
                   status.type === "success"
                     ? "bg-emerald-400/10 border-mint/40 text-mint"
                     : "bg-rose-500/10 border-rose-400/40 text-rose-300"
                 }`}
               >
-                {status.text}
+                <p>{status.text}</p>
+                {status.showFallback && (
+                  <div className="flex flex-wrap gap-3 pt-1">
+                    <a
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+                        profileMeta.email
+                      )}&su=${encodeURIComponent(
+                        `Portfolio Contact from ${form.name || "Visitor"}`
+                      )}&body=${encodeURIComponent(
+                        `${form.message}\n\nReply to: ${form.email}`
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline text-cyanHud hover:text-white-100"
+                    >
+                      Open in Gmail ↗
+                    </a>
+                    <a
+                      href={`mailto:${profileMeta.email}?subject=${encodeURIComponent(
+                        `Portfolio Contact from ${form.name || "Visitor"}`
+                      )}&body=${encodeURIComponent(form.message)}`}
+                      className="underline text-mint hover:text-white-100"
+                    >
+                      Open Mail App ↗
+                    </a>
+                  </div>
+                )}
               </div>
             )}
 
